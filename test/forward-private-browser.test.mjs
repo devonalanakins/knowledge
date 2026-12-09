@@ -70,6 +70,8 @@ test('explorer title sorting is confined to a batch and preserves links across s
  assert.match(html,/href="\/wiki\/explore\?cursor=opaque-next&amp;order=title"[^>]*>Next batch/);
  assert.match(html,/aria-label="Sort current batch"/);
  assert.match(html,/aria-current="true">Title A–Z/);
+ assert.match(html,/href="#selected-record">Skip to selected record/);
+ assert.match(html,/<section id="selected-record" tabindex="-1" class="explorer-detail"/);
  assert.doesNotMatch(html,/<script\b/);
 });
 
@@ -85,6 +87,7 @@ test('explorer latest mode retains previous behavior, with valid empty and edge 
  assert.doesNotMatch(latest,/Previous record<\/a>/,'first record has no previous');
  assert.match(latest,/Next record<\/a>/);
  assert.match(renderOwnerExplorer([],{order:'title'}),/No records in this batch/);
+ assert.doesNotMatch(renderOwnerExplorer([]),/Skip to selected record/);
  assert.throws(()=>renderOwnerExplorer(pages,{order:'javascript:alert(1)'}),
    /KNOWLEDGE_BROWSER_INVALID_DATA/);
 });
