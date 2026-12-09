@@ -165,11 +165,12 @@ export function renderOwnerExplorer(pages,{selected=null,cursor=null,nextCursor=
  const next=nextCursor?'<a class="explorer-next" rel="next" href="'+exploreHref(null,order,nextCursor)+'">Next batch</a>':'';
  return template('Explore','<div class="explorer-shell'+(selected?' has-selected':'')+'">'+
    '<header class="explorer-header"><div class="explorer-heading"><p class="eyebrow">YOUR PRIVATE WORKSPACE</p>'+
-   '<h1>Records</h1><p class="sub">'+pages.length+' records in this batch</p></div></header>'+
+   '<h1>Records</h1><p class="sub">'+pages.length+' records in this batch</p>'+
+   (selected?'<a href="#selected-record">Skip to selected record</a>':'')+'</div></header>'+
    '<div class="explorer-layout'+(selected?' has-selected':'')+'">'+
    '<section class="explorer-list" aria-label="Record register"><div class="explorer-toolbar"><strong>Records · '+(order==='recent'?'latest':'title A–Z')+' in batch</strong>'+sortControls+
    '<a href="/wiki-find">Search all</a></div>'+register+next+'</section>'+
-   '<section class="explorer-detail" aria-label="Record reader">'+detail+'</section></div></div>',{editable});
+   '<section id="selected-record" tabindex="-1" class="explorer-detail" aria-label="Record reader">'+detail+'</section></div></div>',{editable});
 }
 
 export function renderOwnerPage(page,{historical=false,editable=false,saved=false,unchanged=false,previewEnabled=false,returnContext=null}={}){
