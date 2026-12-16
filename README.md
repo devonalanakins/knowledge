@@ -2,9 +2,11 @@
 
 Knowledge is a self-hostable wiki and records engine with version history, local tooling, and archive and migration utilities. See [local quick start](#local-quick-start) for development and [the runbook](docs/NOTION-REPLACEMENT-RUNBOOK.md) for migration boundaries.
 
-## Current direction
+## Project status
 
-[PR #93](https://github.com/devonalanakins/knowledge/pull/93) records the decision to park the standalone UI roadmap and evaluate the engine for Dadog Memory. [PR #94](https://github.com/devonalanakins/knowledge/pull/94) is a separate keyboard-navigation fix in review. The November 8 details below are historical checkpoints. Preserve read-only access to the Notion source under the migration runbook.
+The standalone app roadmap is parked. The records engine, protected archive, and backup jobs remain part of the recovery path. [The Dadog Memory handoff draft](https://github.com/devonalanakins/knowledge/pull/93) records the intended separation. Any transition to Dadog Memory requires authenticated access, a tested restore, and verified record preservation.
+
+The November 8 details below are historical checkpoints. Keep the Notion source read-only under the [migration runbook](docs/NOTION-REPLACEMENT-RUNBOOK.md) while historical coverage and independent recovery are verified.
 
 ## November 8 operational checkpoint
 
